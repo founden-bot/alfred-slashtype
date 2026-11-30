@@ -1,0 +1,170 @@
+"""Writes workflow/info.plist, the Alfred workflow's definition, from this one readable description.
+
+Run by build.sh. Objects: the `slash` script filter (search.js) pasting the chosen snippet (Copy to Clipboard with
+auto-paste, marked transient so it stays out of clipboard history, with Alfred's dynamic placeholders left as the
+plain text they are), the same with Command held copying without pasting, and the `slashimport` keyword running
+import.js and posting its summary as a notification. The key, the two keywords and the / option are the workflow's
+user configuration (Alfred 5), so nothing personal is ever part of the workflow file.
+"""
+import plistlib
+import sys
+from pathlib import Path
+
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
+SEARCH, PASTE, COPY, IMPORT_KW, IMPORT_RUN, NOTIFY = (
+    "6B0D1A00-5EA2-4C11-9A01-000000000001",
+    "6B0D1A00-5EA2-4C11-9A01-000000000002",
+    "6B0D1A00-5EA2-4C11-9A01-000000000003",
+    "6B0D1A00-5EA2-4C11-9A01-000000000004",
+    "6B0D1A00-5EA2-4C11-9A01-000000000005",
+    "6B0D1A00-5EA2-4C11-9A01-000000000006",
+)
+CMD = 1048576
+
+README = """Slashtype keeps your snippets in one cloud library and types them on every Mac you use: type /addr in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it.
+
+## Setup
+
+1. Create your free library at https://slashtype.founden.co/?utm_source=alfred
+2. On your library's Raycast & Alfred page (https://slashtype.founden.co/app/keys?app=alfred&utm_source=alfred), choose **Make an Alfred key** and copy it. It is shown once.
+3. Paste it as **Slashtype key** in this workflow's configuration.
+
+## Use
+
+- **slash** searches your snippets by keyword, name or text. Return pastes the snippet; Command-Return copies it.
+- **slashimport** brings every snippet collection in your Alfred preferences into your library, with each collection's keyword prefix and suffix. A keyword your library already has is left as it is, and nothing in Alfred changes.
+
+To type your snippets in every app on every Mac, install Slashtype on each Mac once, from Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
+
+    curl -fsSL https://slashtype.founden.co/install/alfred | sh
+
+Once your snippets are in Slashtype, turn off Alfred's own expansion for them (Alfred Preferences > Features > Snippets > Automatically expand snippets by keyword), so one keyword does not expand twice.
+
+## Privacy
+
+The key can read your snippets and add new ones. It cannot change or delete a snippet, and it works until you turn it off on your Raycast & Alfred page; Slashtype emails you whenever a key is made. The workflow talks only to slashtype.founden.co over HTTPS, and passes the key to curl on its standard input, never on a command line. How Slashtype protects your snippets: https://slashtype.founden.co/security
+"""
+
+
+def obj(uid, kind, version, config):
+    return {"config": config, "type": kind, "uid": uid, "version": version}
+
+
+def link(dest, modifiers=0, subtext=""):
+    return {"destinationuid": dest, "modifiers": modifiers, "modifiersubtext": subtext, "vitoclose": False}
+
+
+clipboard = lambda autopaste: {
+    "autopaste": autopaste,
+    "clipboardtext": "{query}",
+    "ignoredynamicplaceholders": True,
+    "transient": True,
+}
+
+plist = {
+    "bundleid": "co.founden.slashtype",
+    "category": "Productivity",
+    "createdby": "Slashtype",
+    "description": "Search and paste your Slashtype snippets, and bring your Alfred snippets into your Slashtype library.",
+    "disabled": False,
+    "name": "Slashtype",
+    "version": VERSION,
+    "webaddress": "https://slashtype.founden.co/?utm_source=alfred",
+    "readme": README,
+    "connections": {
+        SEARCH: [link(PASTE), link(COPY, CMD, "Copy to the clipboard without pasting")],
+        IMPORT_KW: [link(IMPORT_RUN)],
+        IMPORT_RUN: [link(NOTIFY)],
+    },
+    "objects": [
+        obj(SEARCH, "alfred.workflow.input.scriptfilter", 3, {
+            "alfredfiltersresults": True,
+            "alfredfiltersresultsmatchmode": 0,
+            "argumenttreatemptyqueryasnil": True,
+            "argumenttrimmode": 0,
+            "argumenttype": 1,
+            "escaping": 102,
+            "keyword": "{var:search_keyword}",
+            "queuedelaycustom": 3,
+            "queuedelayimmediatelyinitially": True,
+            "queuedelaymode": 0,
+            "queuemode": 1,
+            "runningsubtext": "Loading your snippets…",
+            "script": "",
+            "scriptargtype": 1,
+            "scriptfile": "search.js",
+            "subtext": "Search your Slashtype snippets",
+            "title": "Slashtype snippets",
+            "type": 8,
+            "withspace": True,
+        }),
+        obj(PASTE, "alfred.workflow.output.clipboard", 3, clipboard(True)),
+        obj(COPY, "alfred.workflow.output.clipboard", 3, clipboard(False)),
+        obj(IMPORT_KW, "alfred.workflow.input.keyword", 1, {
+            "argumenttype": 2,
+            "keyword": "{var:import_keyword}",
+            "subtext": "Bring every Alfred snippet collection into your Slashtype library",
+            "text": "Import Alfred snippets into Slashtype",
+            "withspace": False,
+        }),
+        obj(IMPORT_RUN, "alfred.workflow.action.script", 2, {
+            "concurrently": False,
+            "escaping": 102,
+            "script": "",
+            "scriptargtype": 1,
+            "scriptfile": "import.js",
+            "type": 8,
+        }),
+        obj(NOTIFY, "alfred.workflow.output.notification", 1, {
+            "lastpathcomponent": False,
+            "onlyshowifquerypopulated": True,
+            "removeextension": False,
+            "text": "{query}",
+            "title": "Slashtype",
+        }),
+    ],
+    "uidata": {
+        SEARCH: {"xpos": 30, "ypos": 30},
+        PASTE: {"xpos": 300, "ypos": 15},
+        COPY: {"xpos": 300, "ypos": 135},
+        IMPORT_KW: {"xpos": 30, "ypos": 270},
+        IMPORT_RUN: {"xpos": 300, "ypos": 270},
+        NOTIFY: {"xpos": 520, "ypos": 270},
+    },
+    "userconfigurationconfig": [
+        {
+            "config": {"default": "", "placeholder": "sla_...", "required": True, "trim": True},
+            "description": "Make one on your Slashtype library's Raycast & Alfred page: https://slashtype.founden.co/app/keys?app=alfred",
+            "label": "Slashtype key",
+            "type": "textfield",
+            "variable": "slashtype_key",
+        },
+        {
+            "config": {"default": "slash", "placeholder": "slash", "required": True, "trim": True},
+            "description": "Searches your snippets.",
+            "label": "Search keyword",
+            "type": "textfield",
+            "variable": "search_keyword",
+        },
+        {
+            "config": {"default": "slashimport", "placeholder": "slashimport", "required": True, "trim": True},
+            "description": "Brings your Alfred snippets into Slashtype.",
+            "label": "Import keyword",
+            "type": "textfield",
+            "variable": "import_keyword",
+        },
+        {
+            "config": {"default": False, "required": False, "text": "Put / in front of keywords that start with a letter or number"},
+            "description": "Slashtype types a snippet as soon as its keyword is complete, so a plain addr would also expand at the start of address. With this on, addr comes across as /addr.",
+            "label": "Keywords",
+            "type": "checkbox",
+            "variable": "add_slash",
+        },
+    ],
+    "variablesdontexport": [],
+}
+
+out = Path(__file__).parent / "workflow" / "info.plist"
+with out.open("wb") as handle:
+    plistlib.dump(plist, handle, sort_keys=True)
+print(out)
