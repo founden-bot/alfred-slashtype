@@ -57,6 +57,58 @@
 				<false/>
 			</dict>
 		</array>
+		<key>6B0D1A00-5EA2-4C11-9A01-000000000007</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>6B0D1A00-5EA2-4C11-9A01-00000000000A</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>6B0D1A00-5EA2-4C11-9A01-000000000008</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>6B0D1A00-5EA2-4C11-9A01-000000000009</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>6B0D1A00-5EA2-4C11-9A01-000000000009</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>6B0D1A00-5EA2-4C11-9A01-00000000000A</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>6B0D1A00-5EA2-4C11-9A01-00000000000A</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>6B0D1A00-5EA2-4C11-9A01-00000000000B</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 	</dict>
 	<key>createdby</key>
 	<string>Slashtype</string>
@@ -220,6 +272,112 @@
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:add_keyword}</string>
+				<key>subtext</key>
+				<string>Keyword, a space, then the text: /addr 1 Example Street</string>
+				<key>text</key>
+				<string>Add a snippet to Slashtype</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>6B0D1A00-5EA2-4C11-9A01-000000000007</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptsmulti</key>
+				<integer>0</integer>
+				<key>acceptstext</key>
+				<true/>
+				<key>acceptsurls</key>
+				<false/>
+				<key>name</key>
+				<string>Save as Slashtype Snippet</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>uid</key>
+			<string>6B0D1A00-5EA2-4C11-9A01-000000000008</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string>{query}</string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict>
+					<key>add_mode</key>
+					<string>selection</string>
+				</dict>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>6B0D1A00-5EA2-4C11-9A01-000000000009</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>add.js</string>
+				<key>type</key>
+				<integer>8</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>6B0D1A00-5EA2-4C11-9A01-00000000000A</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>Slashtype</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>6B0D1A00-5EA2-4C11-9A01-00000000000B</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string>Slashtype keeps your snippets in one cloud library and types them on every Mac you use: type /addr in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it.
@@ -234,6 +392,7 @@
 
 - **slash** searches your snippets by keyword, name or text. Return pastes the snippet; Command-Return copies it.
 - **slashimport** brings every snippet collection in your Alfred preferences into your library, with each collection's keyword prefix and suffix. A keyword your library already has is left as it is, and nothing in Alfred changes.
+- **slashnew** adds a snippet: type its keyword, a space and its text (slashnew /addr 1 Example Street). Or select text anywhere and use the **Save as Slashtype Snippet** Universal Action, which asks for its keyword.
 
 To type your snippets in every app on every Mac, install Slashtype on each Mac once, from Terminal, then allow it under System Settings &gt; Privacy &amp; Security &gt; Accessibility:
 
@@ -288,6 +447,41 @@ The key can read your snippets and add new ones. It cannot change or delete a sn
 			<integer>520</integer>
 			<key>ypos</key>
 			<integer>270</integer>
+		</dict>
+		<key>6B0D1A00-5EA2-4C11-9A01-000000000007</key>
+		<dict>
+			<key>xpos</key>
+			<integer>30</integer>
+			<key>ypos</key>
+			<integer>410</integer>
+		</dict>
+		<key>6B0D1A00-5EA2-4C11-9A01-000000000008</key>
+		<dict>
+			<key>xpos</key>
+			<integer>30</integer>
+			<key>ypos</key>
+			<integer>530</integer>
+		</dict>
+		<key>6B0D1A00-5EA2-4C11-9A01-000000000009</key>
+		<dict>
+			<key>xpos</key>
+			<integer>210</integer>
+			<key>ypos</key>
+			<integer>560</integer>
+		</dict>
+		<key>6B0D1A00-5EA2-4C11-9A01-00000000000A</key>
+		<dict>
+			<key>xpos</key>
+			<integer>300</integer>
+			<key>ypos</key>
+			<integer>420</integer>
+		</dict>
+		<key>6B0D1A00-5EA2-4C11-9A01-00000000000B</key>
+		<dict>
+			<key>xpos</key>
+			<integer>520</integer>
+			<key>ypos</key>
+			<integer>420</integer>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -359,6 +553,27 @@ The key can read your snippets and add new ones. It cannot change or delete a sn
 			<key>config</key>
 			<dict>
 				<key>default</key>
+				<string>slashnew</string>
+				<key>placeholder</key>
+				<string>slashnew</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Adds a snippet: the keyword, a space, then the text.</string>
+			<key>label</key>
+			<string>Add keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>add_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
 				<false/>
 				<key>required</key>
 				<false/>
@@ -378,7 +593,7 @@ The key can read your snippets and add new ones. It cannot change or delete a sn
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>1.0.0</string>
+	<string>1.1.0</string>
 	<key>webaddress</key>
 	<string>https://slashtype.founden.co/?utm_source=alfred</string>
 </dict>

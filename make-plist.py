@@ -3,7 +3,9 @@
 Run by build.sh. Objects: the `slash` script filter (search.js) pasting the chosen snippet (Copy to Clipboard with
 auto-paste, marked transient so it stays out of clipboard history, with Alfred's dynamic placeholders left as the
 plain text they are), the same with Command held copying without pasting, and the `slashimport` keyword running
-import.js and posting its summary as a notification. The key, the two keywords and the / option are the workflow's
+import.js and posting its summary as a notification, and adding one snippet (add.js) from the `slashnew` keyword
+("slashnew /addr text") or from the "Save as Slashtype Snippet" Universal Action on selected text (which asks for
+its keyword in a dialog). The key, the two keywords and the / option are the workflow's
 user configuration (Alfred 5), so nothing personal is ever part of the workflow file.
 """
 import plistlib
@@ -19,6 +21,13 @@ SEARCH, PASTE, COPY, IMPORT_KW, IMPORT_RUN, NOTIFY = (
     "6B0D1A00-5EA2-4C11-9A01-000000000005",
     "6B0D1A00-5EA2-4C11-9A01-000000000006",
 )
+ADD_KW, ADD_UA, ADD_MODE, ADD_RUN, ADD_NOTIFY = (
+    "6B0D1A00-5EA2-4C11-9A01-000000000007",
+    "6B0D1A00-5EA2-4C11-9A01-000000000008",
+    "6B0D1A00-5EA2-4C11-9A01-000000000009",
+    "6B0D1A00-5EA2-4C11-9A01-00000000000A",
+    "6B0D1A00-5EA2-4C11-9A01-00000000000B",
+)
 CMD = 1048576
 
 README = """Slashtype keeps your snippets in one cloud library and types them on every Mac you use: type /addr in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it.
@@ -33,6 +42,7 @@ README = """Slashtype keeps your snippets in one cloud library and types them on
 
 - **slash** searches your snippets by keyword, name or text. Return pastes the snippet; Command-Return copies it.
 - **slashimport** brings every snippet collection in your Alfred preferences into your library, with each collection's keyword prefix and suffix. A keyword your library already has is left as it is, and nothing in Alfred changes.
+- **slashnew** adds a snippet: type its keyword, a space and its text (slashnew /addr 1 Example Street). Or select text anywhere and use the **Save as Slashtype Snippet** Universal Action, which asks for its keyword.
 
 To type your snippets in every app on every Mac, install Slashtype on each Mac once, from Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
 
@@ -75,6 +85,10 @@ plist = {
         SEARCH: [link(PASTE), link(COPY, CMD, "Copy to the clipboard without pasting")],
         IMPORT_KW: [link(IMPORT_RUN)],
         IMPORT_RUN: [link(NOTIFY)],
+        ADD_KW: [link(ADD_RUN)],
+        ADD_UA: [link(ADD_MODE)],
+        ADD_MODE: [link(ADD_RUN)],
+        ADD_RUN: [link(ADD_NOTIFY)],
     },
     "objects": [
         obj(SEARCH, "alfred.workflow.input.scriptfilter", 3, {
@@ -122,6 +136,40 @@ plist = {
             "text": "{query}",
             "title": "Slashtype",
         }),
+        obj(ADD_KW, "alfred.workflow.input.keyword", 1, {
+            "argumenttype": 0,
+            "keyword": "{var:add_keyword}",
+            "subtext": "Keyword, a space, then the text: /addr 1 Example Street",
+            "text": "Add a snippet to Slashtype",
+            "withspace": True,
+        }),
+        obj(ADD_UA, "alfred.workflow.trigger.universalaction", 1, {
+            "acceptsfiles": False,
+            "acceptsmulti": 0,
+            "acceptstext": True,
+            "acceptsurls": False,
+            "name": "Save as Slashtype Snippet",
+        }),
+        obj(ADD_MODE, "alfred.workflow.utility.argument", 1, {
+            "argument": "{query}",
+            "passthroughargument": False,
+            "variables": {"add_mode": "selection"},
+        }),
+        obj(ADD_RUN, "alfred.workflow.action.script", 2, {
+            "concurrently": False,
+            "escaping": 102,
+            "script": "",
+            "scriptargtype": 1,
+            "scriptfile": "add.js",
+            "type": 8,
+        }),
+        obj(ADD_NOTIFY, "alfred.workflow.output.notification", 1, {
+            "lastpathcomponent": False,
+            "onlyshowifquerypopulated": True,
+            "removeextension": False,
+            "text": "{query}",
+            "title": "Slashtype",
+        }),
     ],
     "uidata": {
         SEARCH: {"xpos": 30, "ypos": 30},
@@ -130,6 +178,11 @@ plist = {
         IMPORT_KW: {"xpos": 30, "ypos": 270},
         IMPORT_RUN: {"xpos": 300, "ypos": 270},
         NOTIFY: {"xpos": 520, "ypos": 270},
+        ADD_KW: {"xpos": 30, "ypos": 410},
+        ADD_UA: {"xpos": 30, "ypos": 530},
+        ADD_MODE: {"xpos": 210, "ypos": 560},
+        ADD_RUN: {"xpos": 300, "ypos": 420},
+        ADD_NOTIFY: {"xpos": 520, "ypos": 420},
     },
     "userconfigurationconfig": [
         {
@@ -152,6 +205,13 @@ plist = {
             "label": "Import keyword",
             "type": "textfield",
             "variable": "import_keyword",
+        },
+        {
+            "config": {"default": "slashnew", "placeholder": "slashnew", "required": True, "trim": True},
+            "description": "Adds a snippet: the keyword, a space, then the text.",
+            "label": "Add keyword",
+            "type": "textfield",
+            "variable": "add_keyword",
         },
         {
             "config": {"default": False, "required": False, "text": "Put / in front of keywords that start with a letter or number"},
