@@ -5,8 +5,10 @@ auto-paste, marked transient so it stays out of clipboard history, with Alfred's
 plain text they are), the same with Command held copying without pasting, and the `slashimport` keyword running
 import.js and posting its summary as a notification, and adding one snippet (add.js) from the `slashnew` keyword
 ("slashnew /addr text") or from the "Save as Slashtype Snippet" Universal Action on selected text (which asks for
-its keyword in a dialog). The key, the two keywords and the / option are the workflow's
-user configuration (Alfred 5), so nothing personal is ever part of the workflow file.
+its keyword in a dialog). With no key yet, `slash` offers one item, Connect Slashtype, whose slashtype_action
+variable sends it through the conditional to connect.js (pairing in the browser, the key saved where key.sh reads it)
+and a notification instead of to paste. The keywords and the / option are the workflow's user configuration
+(Alfred 5), with an optional pasted key, so nothing personal is ever part of the workflow file.
 """
 import plistlib
 import sys
@@ -28,15 +30,21 @@ ADD_KW, ADD_UA, ADD_MODE, ADD_RUN, ADD_NOTIFY = (
     "6B0D1A00-5EA2-4C11-9A01-00000000000A",
     "6B0D1A00-5EA2-4C11-9A01-00000000000B",
 )
+CHOOSE, CHOOSE_CONNECT, CONNECT_RUN, CONNECT_NOTIFY = (
+    "6B0D1A00-5EA2-4C11-9A01-00000000000C",
+    "6B0D1A00-5EA2-4C11-9A01-00000000000D",
+    "6B0D1A00-5EA2-4C11-9A01-00000000000E",
+    "6B0D1A00-5EA2-4C11-9A01-00000000000F",
+)
 CMD = 1048576
 
 README = """Slashtype keeps your snippets in one cloud library and types them on every Mac you use: type /addr in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it.
 
 ## Setup
 
-1. Create your free library at https://slashtype.founden.co/?utm_source=alfred
-2. On your library's Raycast & Alfred page (https://slashtype.founden.co/app/keys?app=alfred&utm_source=alfred), choose **Make an Alfred key** and copy it. It is shown once.
-3. Paste it as **Slashtype key** in this workflow's configuration.
+Type **slash** and press Return on **Connect Slashtype**. Your browser opens on slashtype.co, where you create your free library (or sign in) and connect Alfred; the workflow saves its key itself.
+
+A key made on your library's Raycast & Alfred page (https://slashtype.co/app/keys?app=alfred&utm_source=alfred) can also be pasted as **Slashtype key** in this workflow's configuration.
 
 ## Use
 
@@ -46,13 +54,13 @@ README = """Slashtype keeps your snippets in one cloud library and types them on
 
 To type your snippets in every app on every Mac, install Slashtype on each Mac once, from Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
 
-    curl -fsSL https://slashtype.founden.co/install/alfred | sh
+    curl -fsSL https://slashtype.co/install/alfred | sh
 
 Once your snippets are in Slashtype, turn off Alfred's own expansion for them (Alfred Preferences > Features > Snippets > Automatically expand snippets by keyword), so one keyword does not expand twice.
 
 ## Privacy
 
-The key can read your snippets and add new ones. It cannot change or delete a snippet, and it works until you turn it off on your Raycast & Alfred page; Slashtype emails you whenever a key is made. The workflow talks only to slashtype.founden.co over HTTPS, and passes the key to curl on its standard input, never on a command line. How Slashtype protects your snippets: https://slashtype.founden.co/security
+The key can read your snippets and add new ones. It cannot change or delete a snippet, and it works until you turn it off on your Raycast & Alfred page; Slashtype emails you whenever a key is made. Connecting saves it in this workflow's data folder, readable only by you. The workflow talks only to slashtype.co over HTTPS, and passes the key to curl on its standard input, never on a command line. How Slashtype protects your snippets: https://slashtype.co/security
 """
 
 
@@ -79,10 +87,12 @@ plist = {
     "disabled": False,
     "name": "Slashtype",
     "version": VERSION,
-    "webaddress": "https://slashtype.founden.co/?utm_source=alfred",
+    "webaddress": "https://slashtype.co/?utm_source=alfred",
     "readme": README,
     "connections": {
-        SEARCH: [link(PASTE), link(COPY, CMD, "Copy to the clipboard without pasting")],
+        SEARCH: [link(CHOOSE), link(COPY, CMD, "Copy to the clipboard without pasting")],
+        CHOOSE: [dict(link(CONNECT_RUN), sourceoutputuid=CHOOSE_CONNECT), link(PASTE)],
+        CONNECT_RUN: [link(CONNECT_NOTIFY)],
         IMPORT_KW: [link(IMPORT_RUN)],
         IMPORT_RUN: [link(NOTIFY)],
         ADD_KW: [link(ADD_RUN)],
@@ -111,6 +121,33 @@ plist = {
             "title": "Slashtype snippets",
             "type": 8,
             "withspace": True,
+        }),
+        obj(CHOOSE, "alfred.workflow.utility.conditional", 1, {
+            "conditions": [{
+                "inputstring": "{var:slashtype_action}",
+                "matchcasesensitive": False,
+                "matchmode": 0,
+                "matchstring": "connect",
+                "outputlabel": "Connect",
+                "uid": CHOOSE_CONNECT,
+            }],
+            "elselabel": "Paste",
+            "hideelse": False,
+        }),
+        obj(CONNECT_RUN, "alfred.workflow.action.script", 2, {
+            "concurrently": False,
+            "escaping": 102,
+            "script": "",
+            "scriptargtype": 1,
+            "scriptfile": "connect.js",
+            "type": 8,
+        }),
+        obj(CONNECT_NOTIFY, "alfred.workflow.output.notification", 1, {
+            "lastpathcomponent": False,
+            "onlyshowifquerypopulated": True,
+            "removeextension": False,
+            "text": "{query}",
+            "title": "Slashtype",
         }),
         obj(PASTE, "alfred.workflow.output.clipboard", 3, clipboard(True)),
         obj(COPY, "alfred.workflow.output.clipboard", 3, clipboard(False)),
@@ -173,8 +210,11 @@ plist = {
     ],
     "uidata": {
         SEARCH: {"xpos": 30, "ypos": 30},
+        CHOOSE: {"xpos": 210, "ypos": 50},
         PASTE: {"xpos": 300, "ypos": 15},
-        COPY: {"xpos": 300, "ypos": 135},
+        CONNECT_RUN: {"xpos": 520, "ypos": 135},
+        CONNECT_NOTIFY: {"xpos": 720, "ypos": 135},
+        COPY: {"xpos": 300, "ypos": 160},
         IMPORT_KW: {"xpos": 30, "ypos": 270},
         IMPORT_RUN: {"xpos": 300, "ypos": 270},
         NOTIFY: {"xpos": 520, "ypos": 270},
@@ -186,8 +226,8 @@ plist = {
     },
     "userconfigurationconfig": [
         {
-            "config": {"default": "", "placeholder": "sla_...", "required": True, "trim": True},
-            "description": "Make one on your Slashtype library's Raycast & Alfred page: https://slashtype.founden.co/app/keys?app=alfred",
+            "config": {"default": "", "placeholder": "Filled in when you connect", "required": False, "trim": True},
+            "description": "Leave empty: type slash and choose Connect Slashtype, and the workflow saves its key itself. Or paste a key made on https://slashtype.co/app/keys?app=alfred",
             "label": "Slashtype key",
             "type": "textfield",
             "variable": "slashtype_key",

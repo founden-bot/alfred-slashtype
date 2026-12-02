@@ -2,12 +2,12 @@
 // Slashtype for Alfred: the action behind the `slashimport` keyword. It brings every snippet collection in Alfred's
 // own preferences into the person's Slashtype library in one step: each collection folder (its snippet files and the
 // info.plist that holds its keyword prefix and suffix) is zipped exactly as Alfred's own Export makes a
-// .alfredsnippets file, and sent to https://slashtype.founden.co/api/v1/import with the key from the workflow's
-// configuration. A keyword the library already has is left as it is. Nothing in Alfred is changed.
-// The key never appears in a command line: curl reads it from its standard input.
+// .alfredsnippets file, and sent to https://slashtype.co/api/v1/import with the workflow's key (key.sh). A keyword
+// the library already has is left as it is. Nothing in Alfred is changed.
+// The key never appears in a command line: key.sh hands it to curl on its standard input.
 ObjC.import("Foundation");
 
-const SITE = "https://slashtype.founden.co";
+const SITE = "https://slashtype.co";
 
 function env(name) {
   const value = $.NSProcessInfo.processInfo.environment.objectForKey(name);
@@ -17,9 +17,11 @@ const quote = (value) => `'${String(value).replace(/'/g, "'\\''")}'`;
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 
 function run() {
-  if (!env("slashtype_key").trim()) return "Add your Slashtype key in this workflow's configuration first.";
   const app = Application.currentApplication();
   app.includeStandardAdditions = true;
+  if (app.doShellScript("/bin/sh ./key.sh >/dev/null 2>&1 && echo yes || echo no") !== "yes") {
+    return "Connect Slashtype first: type slash and press Return on Connect Slashtype.";
+  }
   const fm = $.NSFileManager.defaultManager;
   const prefs = env("alfred_preferences") || `${ObjC.unwrap($.NSHomeDirectory())}/Library/Application Support/Alfred/Alfred.alfredpreferences`;
   const root = `${prefs}/snippets`;
@@ -43,7 +45,7 @@ function run() {
       let out;
       try {
         out = app.doShellScript(
-          `printf 'header = "Authorization: Bearer %s"\\n' "$slashtype_key" | /usr/bin/curl -sS --max-time 60 -K - -H 'Content-Type: application/json' --data-binary @${quote(body)} -w '\\n%{http_code}' '${SITE}/api/v1/import'`,
+          `/bin/sh ./key.sh | /usr/bin/curl -sS --max-time 60 -K - -H 'Content-Type: application/json' --data-binary @${quote(body)} -w '\\n%{http_code}' '${SITE}/api/v1/import'`,
           { alteringLineEndings: false },
         );
       } catch (error) {
@@ -53,7 +55,7 @@ function run() {
       const status = Number(out.slice(cut + 1));
       let result = null;
       try { result = JSON.parse(out.slice(0, cut)); } catch (error) { result = null; }
-      if (status === 401) return "This key does not open a Slashtype library. Make a new one on your library's Raycast & Alfred page.";
+      if (status === 401) return "This workflow's key was turned off. Type slash and press Return on Connect Slashtype again.";
       if (status !== 200 || !result) { total.failed.push(`${name}: ${(result && result.error) || `Slashtype answered ${status}`}`); continue; }
       total.collections += 1;
       for (const field of ["added", "existing", "leftOut", "noKeyword", "invalid", "placeholders"]) total[field] += result[field] || 0;

@@ -1,13 +1,13 @@
 #!/usr/bin/osascript -l JavaScript
 // Slashtype for Alfred: adds one snippet to the person's Slashtype library (POST
-// https://slashtype.founden.co/api/v1/snippets with the key from the workflow's configuration). Two ways in:
+// https://slashtype.co/api/v1/snippets with the workflow's key, read by key.sh). Two ways in:
 //   the `slashnew` keyword: "slashnew /addr 1 Example Street", the first word the keyword, the rest the text;
 //   the "Save as Slashtype Snippet" Universal Action: the selected text, with the keyword asked for in a dialog.
-// A keyword the library already has is never overwritten. The key never appears in a command line: curl reads it
-// from its standard input.
+// A keyword the library already has is never overwritten. The key never appears in a command line: key.sh hands it
+// to curl on its standard input.
 ObjC.import("Foundation");
 
-const SITE = "https://slashtype.founden.co";
+const SITE = "https://slashtype.co";
 
 function env(name) {
   const value = $.NSProcessInfo.processInfo.environment.objectForKey(name);
@@ -17,9 +17,11 @@ const quote = (value) => `'${String(value).replace(/'/g, "'\\''")}'`;
 
 function run(argv) {
   const input = argv[0] || "";
-  if (!env("slashtype_key").trim()) return "Add your Slashtype key in this workflow's configuration first.";
   const app = Application.currentApplication();
   app.includeStandardAdditions = true;
+  if (app.doShellScript("/bin/sh ./key.sh >/dev/null 2>&1 && echo yes || echo no") !== "yes") {
+    return "Connect Slashtype first: type slash and press Return on Connect Slashtype.";
+  }
 
   let keyword = "";
   let text = "";
@@ -50,7 +52,7 @@ function run(argv) {
     let out;
     try {
       out = app.doShellScript(
-        `printf 'header = "Authorization: Bearer %s"\\n' "$slashtype_key" | /usr/bin/curl -sS --max-time 20 -K - -H 'Content-Type: application/json' --data-binary @${quote(body)} -w '\\n%{http_code}' '${SITE}/api/v1/snippets'`,
+        `/bin/sh ./key.sh | /usr/bin/curl -sS --max-time 20 -K - -H 'Content-Type: application/json' --data-binary @${quote(body)} -w '\\n%{http_code}' '${SITE}/api/v1/snippets'`,
         { alteringLineEndings: false },
       );
     } catch (error) {
@@ -61,7 +63,7 @@ function run(argv) {
     let result = null;
     try { result = JSON.parse(out.slice(0, cut)); } catch (error) { result = null; }
     if (status === 201) return `Added ${keyword}. Every Mac you connected types it after its next sync.`;
-    if (status === 401) return "This key does not open a Slashtype library. Make a new one on your library's Raycast & Alfred page.";
+    if (status === 401) return "This workflow's key was turned off. Type slash and press Return on Connect Slashtype again.";
     return (result && result.error) || `Slashtype answered ${status}. Try again.`;
   } finally {
     app.doShellScript(`/bin/rm -rf ${quote(tmp)}`);

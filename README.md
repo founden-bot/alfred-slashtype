@@ -1,14 +1,14 @@
 # Slashtype for Alfred
 
-[Slashtype](https://slashtype.founden.co/?utm_source=alfred) keeps your text snippets in one cloud library and types them on every Mac you use: type `/addr` in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it in one step.
+[Slashtype](https://slashtype.co/?utm_source=alfred) keeps your text snippets in one cloud library and types them on every Mac you use: type `/addr` in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it in one step.
 
-**[Download Slashtype for Alfred](https://slashtype.founden.co/download/Slashtype.alfredworkflow)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
+**[Download Slashtype for Alfred](https://slashtype.co/download/Slashtype.alfredworkflow)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
 
 ## Setup
 
-1. Create your free library at [slashtype.founden.co](https://slashtype.founden.co/?utm_source=alfred).
-2. On your library's [Raycast & Alfred page](https://slashtype.founden.co/app/keys?app=alfred&utm_source=alfred), choose **Make an Alfred key** and copy it (it is shown once).
-3. Paste it as **Slashtype key** in the Workflow's Configuration.
+Type `slash` and press <kbd>↩︎</kbd> on **Connect Slashtype**. Your browser opens on slashtype.co, where you create your free library (or sign in) and connect Alfred. The workflow saves its key itself.
+
+A key made on your library's [Raycast & Alfred page](https://slashtype.co/app/keys?app=alfred&utm_source=alfred) can also be pasted as **Slashtype key** in the Workflow's Configuration.
 
 ## Usage
 
@@ -27,7 +27,7 @@ Bring every snippet collection in your Alfred preferences into your Slashtype li
 To type your snippets in every app on every Mac, install Slashtype on each Mac once, from Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
 
 ```
-curl -fsSL https://slashtype.founden.co/install/alfred | sh
+curl -fsSL https://slashtype.co/install/alfred | sh
 ```
 
 Once your snippets are in Slashtype, turn off Alfred's own expansion for them (Alfred Preferences > Features > Snippets > Automatically expand snippets by keyword), so one keyword does not expand twice.
@@ -38,7 +38,7 @@ All three keywords can be changed in the Workflow's Configuration. **Keywords** 
 
 ## Privacy
 
-The key can read your snippets and add new ones. It cannot change or delete a snippet, and it works until you turn it off on your Raycast & Alfred page; Slashtype emails you whenever a key is made. The workflow talks only to slashtype.founden.co over HTTPS, passes the key to `curl` on its standard input (never on a command line), and pastes snippets as transient clipboard items, so they stay out of clipboard history. Every line of it is in [`workflow/`](workflow): `search.js` behind `slash`, `add.js` behind `slashnew` and the Universal Action, `import.js` behind `slashimport`. How Slashtype protects your snippets: [slashtype.founden.co/security](https://slashtype.founden.co/security?utm_source=alfred).
+The key can read your snippets and add new ones. It cannot change or delete a snippet, and it works until you turn it off on your Raycast & Alfred page; Slashtype emails you whenever a key is made. Connecting saves the key in the workflow's data folder, readable only by you. The workflow talks only to slashtype.co over HTTPS, passes the key to `curl` on its standard input (never on a command line), and pastes snippets as transient clipboard items, so they stay out of clipboard history. Every line of it is in [`workflow/`](workflow): `search.js` behind `slash`, `connect.js` behind Connect Slashtype, `key.sh` where the key is read, `add.js` behind `slashnew` and the Universal Action, `import.js` behind `slashimport`. How Slashtype protects your snippets: [slashtype.co/security](https://slashtype.co/security?utm_source=alfred).
 
 ## License
 
