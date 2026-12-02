@@ -1,0 +1,21 @@
+abbreviation,snippet,label
+"/received","Hi [first name],
+
+Thanks for flagging this. I’ll look into [issue] and update you by [time and time zone].
+
+[Your name]","Acknowledge a ticket"
+"/details","Hi [first name],
+
+What were you trying to do when [issue] happened? Please send the steps you took and the exact error message, if you saw one. Remove any passwords or private details before sharing.
+
+[Your name]","Request details"
+"/update","Hi [first name],
+
+A quick update on [issue]: [what we’ve confirmed so far]. My next step is [next step], and I’ll check in again by [time and time zone].
+
+[Your name]","Share an update"
+"/resolved","Hi [first name],
+
+We’ve updated [what changed]. Could you try [step to confirm the fix]? If you still see [issue], reply here with what happened and I’ll take another look.
+
+[Your name]","Confirm a fix"

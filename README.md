@@ -32,6 +32,24 @@ curl -fsSL https://slashtype.co/install/alfred | sh
 
 Once your snippets are in Slashtype, turn off Alfred's own expansion for them (Alfred Preferences > Features > Snippets > Automatically expand snippets by keyword), so one keyword does not expand twice.
 
+## Starter collection for support replies
+
+If you answer support tickets on a Mac, start with four canned replies for acknowledging a ticket, asking for details, sharing an update, and confirming a fix.
+
+[Download the Alfred collection](./examples/Support%20Reply%20Snippets.alfredsnippets?raw=1) or [get the CSV for another editor](./examples/Support%20Reply%20Snippets.csv?raw=1). Open the collection in Alfred to use it. If you also want the replies in your Slashtype library, run `slashimport`.
+
+To try one reply by hand, save this as `/received` in your editor. Replace the square-bracket fields before you send it.
+
+```text
+Hi [first name],
+
+Thanks for flagging this. I’ll look into [issue] and update you by [time and time zone].
+
+[Your name]
+```
+
+[How to bring Alfred snippets to every Mac](https://slashtype.co/alfred-snippets?utm_source=alfred&utm_medium=integration&utm_campaign=support_replies)
+
 ## Workflow Configuration
 
 All three keywords can be changed in the Workflow's Configuration. **Keywords** puts a `/` in front of every keyword that starts with a letter or number as it comes across (`addr` becomes `/addr`): Slashtype types a snippet as soon as its keyword is complete, so a plain `addr` would also expand at the start of "address".
