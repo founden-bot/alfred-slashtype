@@ -36,7 +36,7 @@ Once your snippets are in Slashtype, turn off Alfred's own expansion for them (A
 
 If you answer support tickets on a Mac, start with four canned replies for acknowledging a ticket, asking for details, sharing an update, and confirming a fix.
 
-[Download the Alfred collection](./examples/Support%20Reply%20Snippets.alfredsnippets?raw=1) or [get the CSV for another editor](./examples/Support%20Reply%20Snippets.csv?raw=1). Open the collection in Alfred to use it. If you also want the replies in your Slashtype library, run `slashimport`.
+[Download the Alfred collection](https://raw.githubusercontent.com/founden-bot/alfred-slashtype/main/examples/Support%20Reply%20Snippets.alfredsnippets) or [get the CSV for another editor](https://raw.githubusercontent.com/founden-bot/alfred-slashtype/main/examples/Support%20Reply%20Snippets.csv). Open the collection in Alfred to use it. If you also want the replies in your Slashtype library, run `slashimport`.
 
 To try one reply by hand, save this as `/received` in your editor. Replace the square-bracket fields before you send it.
 
