@@ -50,6 +50,10 @@ Thanks for flagging this. I’ll look into [issue] and update you by [time and t
 
 [How to bring Alfred snippets to every Mac](https://slashtype.co/alfred-snippets?utm_source=alfred&utm_medium=integration&utm_campaign=support_replies)
 
+**For support, recruiting, and sales teams on Mac:** Share one cloud snippet library across up to 25 team Macs for a flat $29/mo ($240/yr) instead of per-seat pricing: [Slashtype Team](https://slashtype.co/teams?utm_source=alfred).
+
+You can also install the native macOS menu-bar app via Homebrew: `brew tap founden-bot/slashtype && brew install --cask slashtype`.
+
 ## Workflow Configuration
 
 All three keywords can be changed in the Workflow's Configuration. **Keywords** puts a `/` in front of every keyword that starts with a letter or number as it comes across (`addr` becomes `/addr`): Slashtype types a snippet as soon as its keyword is complete, so a plain `addr` would also expand at the start of "address".
