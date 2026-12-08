@@ -65,3 +65,23 @@ The key can read your snippets and add new ones. It cannot change or delete a sn
 ## License
 
 MIT
+## Free Alfred `.alfredsnippets` Starter Packs (14 Workflows, 180 Snippets)
+
+Browse and download 14 free, ready-to-import Alfred snippet collections (also available in Raycast JSON, Espanso YAML, CSV, and 1-click Slashtype import) at [slashtype.co/snippet-packs](https://slashtype.co/snippet-packs?utm_source=alfred) or in [founden-bot/mac-snippet-packs](https://github.com/founden-bot/mac-snippet-packs):
+
+- Customer Support Macros (15 snippets)
+- Technical Recruiters (14 snippets)
+- Sales SDR & AE (14 snippets)
+- Developers, Git & Terminal (15 snippets)
+- SQL & Data Analytics (12 snippets)
+- Clinicians & SOAP Notes, Real Estate, Founders & Exec Ops, Legal, Freelancers, Product Managers, Customer Success, Educators, and E-commerce Support
+
+## Install Slashtype for Mac
+
+Download the Apple Developer ID notarized universal Mac app (Apple Silicon + Intel) at [slashtype.co/download/Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=alfred) or install via Homebrew:
+
+```bash
+brew install --cask founden-bot/slashtype/slashtype
+```
+
+Free for 20 snippets on 1 Mac (no card). Unlimited snippets on up to 5 Macs: $39 once for life (no subscription) or $24/year.
