@@ -65,15 +65,15 @@ The key can read your snippets and add new ones. It cannot change or delete a sn
 ## License
 
 MIT
-## Free Alfred `.alfredsnippets` Starter Packs (14 Workflows, 180 Snippets)
+## Free Alfred `.alfredsnippets` Starter Packs (18 Workflows, 232 Snippets)
 
-Browse and download 14 free, ready-to-import Alfred snippet collections (also available in Raycast JSON, Espanso YAML, CSV, and 1-click Slashtype import) at [slashtype.co/snippet-packs](https://slashtype.co/snippet-packs?utm_source=alfred) or in [founden-bot/mac-snippet-packs](https://github.com/founden-bot/mac-snippet-packs):
+Browse and download 18 free, ready-to-import Alfred snippet collections (also available in Raycast JSON, Espanso YAML, CSV, and 1-click Slashtype import) at [slashtype.co/snippet-packs](https://slashtype.co/snippet-packs?utm_source=alfred) or in [founden-bot/mac-snippet-packs](https://github.com/founden-bot/mac-snippet-packs):
 
-- Customer Support Macros (15 snippets)
-- Technical Recruiters (14 snippets)
-- Sales SDR & AE (14 snippets)
-- Developers, Git & Terminal (15 snippets)
-- SQL & Data Analytics (12 snippets)
+- Customer Support Macros (15 snippets) & IT Helpdesk / Mac Admin (13 snippets)
+- AI Prompt Engineering & Code Review (13 snippets)
+- DevOps, Kubernetes, Docker & SSH (13 snippets) & Developers, Git & Terminal (15 snippets)
+- Technical Recruiters (14 snippets) & Sales SDR / AE (14 snippets)
+- SQL & Data Analytics (12 snippets) & Accounting / Finance Ops (13 snippets)
 - Clinicians & SOAP Notes, Real Estate, Founders & Exec Ops, Legal, Freelancers, Product Managers, Customer Success, Educators, and E-commerce Support
 
 ## Install Slashtype for Mac
