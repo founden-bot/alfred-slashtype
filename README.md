@@ -24,7 +24,7 @@ Save the selected text as a snippet via the Universal Action. It asks for the sn
 
 Bring every snippet collection in your Alfred preferences into your Slashtype library via the `slashimport` keyword. Each collection keeps its keyword prefix and suffix, a keyword your library already has is left as it is, and nothing in Alfred changes.
 
-To type your snippets in every app on every Mac, install Slashtype on each Mac once, from Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
+To type your snippets in every app on every Mac, [download Slashtype for Mac (.dmg, Apple notarized)](https://slashtype.co/download/Slashtype.dmg?utm_source=alfred), install via Homebrew (`brew install --cask founden-bot/slashtype/slashtype`), or run this once in Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
 
 ```
 curl -fsSL https://slashtype.co/install/alfred | sh
