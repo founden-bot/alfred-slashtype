@@ -66,8 +66,13 @@ function run() {
   if (total.collections === 0 && total.failed.length === 0) return "Alfred has no snippet collections to bring across.";
   const lines = [`Added ${plural(total.added, "snippet", "snippets")} from ${plural(total.collections, "collection", "collections")}.`];
   if (total.existing) lines.push(`${plural(total.existing, "keyword was", "keywords were")} already in your library and left as they are.`);
-  if (total.leftOut) lines.push(`${plural(total.leftOut, "snippet did", "snippets did")} not fit in a free library.`);
+  if (total.leftOut) lines.push(`${plural(total.leftOut, "snippet did", "snippets did")} not fit in the free library (20 snippets on 1 Mac).`);
   if (total.noKeyword) lines.push(`${plural(total.noKeyword, "snippet has", "snippets have")} no keyword, so Slashtype cannot type ${total.noKeyword === 1 ? "it" : "them"}.`);
   if (total.failed.length) lines.push(`Not read: ${total.failed.join("; ")}.`);
+  if (total.added || total.existing) lines.push(`Type ${env("search_keyword") || "slash"} in Alfred, then select a snippet and press Return to paste it.`);
+  if (total.leftOut) {
+    lines.push(`The Personal library holds them all, unlimited, on up to 5 Macs, for $39 once or $3 a month. Get it, then run ${env("import_keyword") || "slashimport"} again to bring in the rest; keywords already in your library stay as they are.`);
+    return JSON.stringify({ message: lines.join("\n\n"), reason: "limit" });
+  }
   return lines.join(" ");
 }
