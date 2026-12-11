@@ -52,7 +52,9 @@ function run() {
       if (!answer || answer.state === "waiting") continue;
       if (answer.state !== "ready" || !KEY.test(answer.key || "")) break;
       if (!writePrivate(keyPath, answer.key)) return "Connected, but this workflow could not save its key. Type slash to connect again.";
-      return "Connected to your Slashtype library. Type slash to search it, or slashimport to bring your Alfred snippets into it.";
+      const keyword = $.NSProcessInfo.processInfo.environment.objectForKey("search_keyword");
+      const search = keyword.isNil() ? "slash" : ObjC.unwrap(keyword);
+      return `Connected. Type ${search} in Alfred to import your snippets or add one of your own.`;
     }
     return "The code ran out before Alfred was connected. Type slash to start again.";
   } finally {
