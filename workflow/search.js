@@ -1,9 +1,9 @@
 #!/usr/bin/osascript -l JavaScript
 // Slashtype for Alfred: the script filter behind the `slash` keyword. It reads the person's Slashtype library
 // (GET https://slashtype.co/api/v1/snippets with the workflow's key, which key.sh reads and hands to curl on its
-// standard input) and hands Alfred one item per snippet; Alfred filters them as the person types and caches the list
-// for two minutes. With no key yet, or one that was turned off, it offers one item instead: Connect Slashtype, which
-// runs connect.js (the workflow's conditional sends an item whose slashtype_action is "connect" there, not to paste).
+// standard input) and hands Alfred one item per snippet. Alfred filters the list as the person types, and the next
+// search reads it afresh so newly saved snippets are available immediately. Before the first snippet, the same
+// conditional that handles Connect Slashtype routes the two setup choices to the existing add and import scripts.
 ObjC.import("Foundation");
 
 const SITE = "https://slashtype.co";
@@ -12,14 +12,11 @@ function notice(title, subtitle) {
   return JSON.stringify({ items: [{ title, subtitle, valid: false, text: { largetype: subtitle } }] });
 }
 
-/** The one item that connects this workflow to a library in the browser, shown whatever was typed after `slash`. */
-function connect(title, subtitle, query) {
-  return JSON.stringify({
-    items: [{
-      title, subtitle, arg: "connect", variables: { slashtype_action: "connect" }, match: `${query} connect slashtype`,
-      text: { largetype: subtitle }, mods: { cmd: { valid: false, subtitle } },
-    }],
-  });
+function actionItem(action, title, subtitle, query) {
+  return {
+    title, subtitle, arg: action, variables: { slashtype_action: action }, match: `${query} ${title}`,
+    text: { largetype: subtitle }, mods: { cmd: { valid: false, subtitle } },
+  };
 }
 
 function preview(text) {
@@ -32,8 +29,9 @@ function run(argv) {
   const app = Application.currentApplication();
   app.includeStandardAdditions = true;
   const sh = (command) => app.doShellScript(command, { alteringLineEndings: false });
-  if (sh("/bin/sh ./key.sh >/dev/null 2>&1 && echo yes || echo no") !== "yes") {
-    return connect("Connect Slashtype", "Press Return: your browser opens, you create a free library or sign in, and Alfred is connected.", query);
+  if (sh("/bin/sh ./key.sh >/dev/null 2>&1 && printf yes || printf no") !== "yes") {
+    return JSON.stringify({ items: [actionItem("connect", "Connect Slashtype",
+      "Press Return to sign in or create a free library and connect Alfred.", query)] });
   }
   let out;
   try {
@@ -47,16 +45,21 @@ function run(argv) {
   try { body = JSON.parse(out.slice(0, cut)); } catch (error) { body = null; }
   if (status === 401) {
     sh("/bin/sh ./key.sh forget");
-    return connect("Connect Slashtype again", "This workflow's key was turned off. Press Return to connect it to your library again.", query);
+    return JSON.stringify({ items: [actionItem("connect", "Connect Slashtype again",
+      "This workflow's key was turned off. Press Return to reconnect.", query)] });
   }
   if (status !== 200 || !body) return notice("Your snippets could not be loaded", (body && body.error) || `Slashtype answered ${status}. Try again.`);
 
   const snippets = body.snippets || [];
   if (snippets.length === 0) {
-    return JSON.stringify({ items: [{ title: "Your library has no snippets yet", subtitle: "Bring your Alfred snippets with slashimport, or add them on the website.", valid: false }] });
+    return JSON.stringify({
+      items: [
+        actionItem("import", "Import your Alfred snippets", "Bring the snippet collections you already use into Slashtype.", query),
+        actionItem("add", "Add your first snippet", "Save a keyword and a reply you type often.", query),
+      ],
+    });
   }
   return JSON.stringify({
-    cache: { seconds: 120, loosereload: true },
     items: snippets.map((s) => ({
       uid: s.keyword,
       title: s.name ? `${s.keyword}   ${s.name}` : s.keyword,
