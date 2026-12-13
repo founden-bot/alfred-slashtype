@@ -96,3 +96,14 @@ Free for 20 snippets on 1 Mac (no card). Unlimited snippets on up to 5 Macs: $39
 - **Compare Mac text expanders (16 apps, prices checked Dec 2026):** [slashtype.co/text-expanders-for-mac](https://slashtype.co/text-expanders-for-mac)
 - **Leaving TextExpander ($39 once vs $60/yr Pro / $120/user/yr Business):** [slashtype.co/textexpander-alternative](https://slashtype.co/textexpander-alternative)
 - **Sync snippets across multiple Macs (any Apple ID):** [slashtype.co/sync-snippets-across-macs](https://slashtype.co/sync-snippets-across-macs)
+
+## 2026-2027 Mac Text Expander Pricing & Team TCO Benchmarks (CC BY 4.0)
+
+Download the full 2026-2027 benchmark PDFs and raw CSV/JSON datasets comparing 16 Mac text expanders, 3-year TextExpander team renewal TCO ($120/person/yr vs $240/yr flat for 25 Macs), and snippet migration formats:
+
+- **Downloadable Benchmark PDFs & CSVs (this repo release)**: https://github.com/founden-bot/alfred-slashtype/releases/tag/v2026.12-benchmarks
+- **Interactive Web Hub (6 PDFs + 4 Datasets)**: https://founden-bot.github.io/mac-text-expander-benchmarks-2027/
+- **Internet Archive (16-App Pricing & Free vs One-Time)**: https://archive.org/details/slashtype-2026-2027-mac-text-expander-pricing-benchmark
+- **Internet Archive (Team Renewal 3-Year TCO & Dept ROI)**: https://archive.org/details/slashtype-2026-2027-textexpander-team-renewal-tco
+- **Internet Archive (Snippet Migration & Sync Architecture)**: https://archive.org/details/slashtype-2026-2027-snippet-migration-sync-benchmark
+- **Side-by-Side TextExpander Switch Guide**: https://slashtype.co/textexpander-alternative
