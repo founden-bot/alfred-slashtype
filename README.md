@@ -4,11 +4,11 @@
 
 **[Download Slashtype for Alfred v1.3.2](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
 
-## Slashtype 0.3.3 Native Mac App (Direct, Homebrew & Setapp)
+## Slashtype 0.3.4 Native Mac App (Direct, Homebrew & Setapp)
 
-Pair this Alfred workflow with the **Slashtype 0.3.3 native Swift macOS desktop app** (Apple Silicon + Intel, macOS 13+, Apple notarized) for system-wide `/keyword` expansion in Mail, Slack, Safari, Chrome, Cursor, VS Code, Terminal, and remote desktop sessions:
+Pair this Alfred workflow with the **Slashtype 0.3.4 native Swift macOS desktop app** (Apple Silicon + Intel, macOS 13+, Apple notarized) for system-wide `/keyword` expansion in Mail, Slack, Safari, Chrome, Cursor, VS Code, Terminal, and remote desktop sessions:
 
-- **Direct notarized DMG (v0.3.3):** [Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-alfred)
+- **Direct notarized DMG (v0.3.4):** [Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-alfred)
 - **Homebrew Cask:** `brew install --cask founden-bot/slashtype/slashtype`
 - **Setapp (Membership & Single App):** [slashtype.co/setapp](https://slashtype.co/setapp)
 - **Pricing:** Free forever for 20 snippets on 1 Mac, **$39 once for life** (unlimited snippets across 5 Macs, no subscription), or **$240/year flat** for up to 25 team Macs.
