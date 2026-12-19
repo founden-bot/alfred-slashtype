@@ -4,6 +4,16 @@
 
 **[Download Slashtype for Alfred](https://slashtype.co/download/Slashtype.alfredworkflow)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
 
+## Slashtype 0.3.3 Native Mac App (Direct, Homebrew & Setapp)
+
+Pair this Alfred workflow with the **Slashtype 0.3.3 native Swift macOS desktop app** (Apple Silicon + Intel, macOS 13+, Apple notarized) for system-wide `/keyword` expansion in Mail, Slack, Safari, Chrome, Cursor, VS Code, Terminal, and remote desktop sessions:
+
+- **Direct notarized DMG (v0.3.3):** [Slashtype-0.3.3.dmg](https://slashtype.co/download/Slashtype-0.3.3.dmg)
+- **Homebrew Cask:** `brew install --cask founden-bot/slashtype/slashtype`
+- **Setapp (Membership & Single App):** [slashtype.co/setapp](https://slashtype.co/setapp)
+- **Pricing:** Free forever for 20 snippets on 1 Mac, **$39 once for life** (unlimited snippets across 5 Macs, no subscription), or **$240/year flat** for up to 25 team Macs.
+- **Switcher Guides:** [Alfred Snippets Sync](https://slashtype.co/alfred-snippets) | [TextExpander Alternative](https://slashtype.co/textexpander-alternative) | [DE](https://slashtype.co/de/textexpander-alternative-mac) | [FR](https://slashtype.co/fr/alternative-textexpander-mac) | [ES](https://slashtype.co/es/alternativa-textexpander-mac) | [NL](https://slashtype.co/nl/textexpander-alternatief-mac) | [JA](https://slashtype.co/ja/textexpander-mac)
+
 ## Setup
 
 Type `slash` and press <kbd>↩︎</kbd> on **Connect Slashtype**. Your browser opens on slashtype.co, where you create your free library (or sign in) and connect Alfred. The workflow saves its key itself.
