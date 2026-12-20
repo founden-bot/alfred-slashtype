@@ -6,6 +6,14 @@
 
 [Check an Alfred collection before importing](https://slashtype.co/alfred-snippets?utm_source=github-alfred#check-snippets). Preview your collection prefixes, duplicate keywords and placeholders locally.
 
+## Setup
+
+1. Open the downloaded workflow and add it to Alfred. You can [create a free library](https://slashtype.co/app?setup=alfred) now or when you connect.
+2. In Alfred, type `slash` and press Return on **Connect Slashtype**.
+3. Sign in if asked. Check the code in the Alfred notification against the one in your browser, then choose **Connect Alfred**. The workflow saves its key automatically.
+
+A key made on your library's [Raycast & Alfred page](https://slashtype.co/app/keys?app=alfred&utm_source=alfred) can also be pasted as **Slashtype key** in the Workflow's Configuration.
+
 ## Slashtype Native Mac App (Direct, Homebrew & Setapp)
 
 Pair this Alfred workflow with the **Slashtype native Swift macOS desktop app** (Apple Silicon + Intel, macOS 13+, Apple notarized) for system-wide `/keyword` expansion in Mail, Slack, Safari, Chrome, Cursor, VS Code, Terminal, and remote desktop sessions:
@@ -15,12 +23,6 @@ Pair this Alfred workflow with the **Slashtype native Swift macOS desktop app** 
 - **Setapp (Membership & Single App):** [slashtype.co/setapp](https://slashtype.co/setapp)
 - **Pricing:** Free forever for 20 snippets on 1 Mac, **$39 once for life** (unlimited snippets across 5 Macs, no subscription), or **$240/year flat** for up to 25 team Macs.
 - **Switcher Guides:** [Alfred Snippets Sync](https://slashtype.co/alfred-snippets) | [Alfred vs Raycast Snippets](https://slashtype.co/alfred-vs-raycast-snippets) | [TextExpander Alternative](https://slashtype.co/textexpander-alternative) | [DE](https://slashtype.co/de/textexpander-alternative-mac) | [FR](https://slashtype.co/fr/alternative-textexpander-mac) | [ES](https://slashtype.co/es/alternativa-textexpander-mac) | [NL](https://slashtype.co/nl/textexpander-alternatief-mac) | [JA](https://slashtype.co/ja/textexpander-mac)
-
-## Setup
-
-Type `slash` and press <kbd>↩︎</kbd> on **Connect Slashtype**. Your browser opens on slashtype.co, where you create your free library (or sign in) and connect Alfred. The workflow saves its key itself.
-
-A key made on your library's [Raycast & Alfred page](https://slashtype.co/app/keys?app=alfred&utm_source=alfred) can also be pasted as **Slashtype key** in the Workflow's Configuration.
 
 ## Usage
 
