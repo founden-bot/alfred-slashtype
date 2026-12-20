@@ -4,11 +4,13 @@
 
 **[Download Slashtype for Alfred v1.3.2](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
 
-## Slashtype 0.3.4 Native Mac App (Direct, Homebrew & Setapp)
+[Check an Alfred collection before importing](https://slashtype.co/alfred-snippets?utm_source=github-alfred#check-snippets). Preview your collection prefixes, duplicate keywords and placeholders locally.
 
-Pair this Alfred workflow with the **Slashtype 0.3.4 native Swift macOS desktop app** (Apple Silicon + Intel, macOS 13+, Apple notarized) for system-wide `/keyword` expansion in Mail, Slack, Safari, Chrome, Cursor, VS Code, Terminal, and remote desktop sessions:
+## Slashtype Native Mac App (Direct, Homebrew & Setapp)
 
-- **Direct notarized DMG (v0.3.4):** [Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-alfred)
+Pair this Alfred workflow with the **Slashtype native Swift macOS desktop app** (Apple Silicon + Intel, macOS 13+, Apple notarized) for system-wide `/keyword` expansion in Mail, Slack, Safari, Chrome, Cursor, VS Code, Terminal, and remote desktop sessions:
+
+- **Direct notarized DMG:** [Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-alfred)
 - **Homebrew Cask:** `brew install --cask founden-bot/slashtype/slashtype`
 - **Setapp (Membership & Single App):** [slashtype.co/setapp](https://slashtype.co/setapp)
 - **Pricing:** Free forever for 20 snippets on 1 Mac, **$39 once for life** (unlimited snippets across 5 Macs, no subscription), or **$240/year flat** for up to 25 team Macs.
@@ -75,63 +77,9 @@ The key can read your snippets and add new ones. It cannot change or delete a sn
 ## License
 
 MIT
-## Free Alfred `.alfredsnippets` Starter Packs (18 Workflows, 232 Snippets)
 
-Browse and download 18 free, ready-to-import Alfred snippet collections (also available in Raycast JSON, Espanso YAML, CSV, and 1-click Slashtype import) at [slashtype.co/snippet-packs](https://slashtype.co/snippet-packs?utm_source=alfred) or in [founden-bot/mac-snippet-packs](https://github.com/founden-bot/mac-snippet-packs):
+## More Alfred collections
 
-- Customer Support Macros (15 snippets) & IT Helpdesk / Mac Admin (13 snippets)
-- AI Prompt Engineering & Code Review (13 snippets)
-- DevOps, Kubernetes, Docker & SSH (13 snippets) & Developers, Git & Terminal (15 snippets)
-- Technical Recruiters (14 snippets) & Sales SDR / AE (14 snippets)
-- SQL & Data Analytics (12 snippets) & Accounting / Finance Ops (13 snippets)
-- Clinicians & SOAP Notes, Real Estate, Founders & Exec Ops, Legal, Freelancers, Product Managers, Customer Success, Educators, and E-commerce Support
+[Browse the snippet packs](https://slashtype.co/snippet-packs?utm_source=github-alfred) for ready-made replies and templates. Download a collection for Alfred or [convert an existing collection](https://slashtype.co/snippet-converter?utm_source=github-alfred) to another format in your browser.
 
-## Install Slashtype for Mac
-
-Download the Apple Developer ID notarized universal Mac app (Apple Silicon + Intel) at [slashtype.co/download/Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=alfred) or install via Homebrew:
-
-```bash
-brew install --cask founden-bot/slashtype/slashtype
-```
-
-Free for 20 snippets on 1 Mac (no card). Unlimited snippets on up to 5 Macs: $39 once for life (no subscription) or $24/year.
-
-## Free Team Snippet Packs, Browser CSV Importer & MCP Server
-
-- **Zero-login live `/snippet` playground:** [slashtype.co](https://slashtype.co)
-- **Browser TextExpander/Alfred/Raycast/Espanso CSV Importer & Savings Calculator:** [slashtype.co/import-snippets](https://slashtype.co/import-snippets)
-- **35 Open-Source CC BY 4.0 Mac & Team Snippet Packs (436 shortcuts):** [founden-bot/team-snippet-packs](https://github.com/founden-bot/team-snippet-packs)
-- **Public Remote MCP Server (Streamable HTTP, no auth):** `https://slashtype.co/api/mcp` ([llms-full.txt](https://slashtype.co/llms-full.txt))
-- **Flat pricing:** Free for 20 snippets on 1 Mac | [$39 once for life (5 Macs)](https://slashtype.co/pricing) | [$240/yr flat Team (up to 25 Macs)](https://slashtype.co/teams)
-- **Compare Mac text expanders (16 apps, prices checked Dec 2026):** [slashtype.co/text-expanders-for-mac](https://slashtype.co/text-expanders-for-mac)
-- **Leaving TextExpander ($39 once vs $60/yr Pro / $120/user/yr Business):** [slashtype.co/textexpander-alternative](https://slashtype.co/textexpander-alternative)
-- **Sync snippets across multiple Macs (any Apple ID):** [slashtype.co/sync-snippets-across-macs](https://slashtype.co/sync-snippets-across-macs)
-
-## 2026-2027 Mac Text Expander Pricing & Team TCO Benchmarks (CC BY 4.0)
-
-Download the full 2026-2027 benchmark PDFs and raw CSV/JSON datasets comparing 16 Mac text expanders, 3-year TextExpander team renewal TCO ($120/person/yr vs $240/yr flat for 25 Macs), and snippet migration formats:
-
-- **Downloadable Benchmark PDFs & CSVs (this repo release)**: https://github.com/founden-bot/alfred-slashtype/releases/tag/v2026.12-benchmarks
-- **Interactive Web Hub (6 PDFs + 4 Datasets)**: https://founden-bot.github.io/mac-text-expander-benchmarks-2027/
-- **Internet Archive (16-App Pricing & Free vs One-Time)**: https://archive.org/details/slashtype-2026-2027-mac-text-expander-pricing-benchmark
-- **Internet Archive (Team Renewal 3-Year TCO & Dept ROI)**: https://archive.org/details/slashtype-2026-2027-textexpander-team-renewal-tco
-- **Internet Archive (Snippet Migration & Sync Architecture)**: https://archive.org/details/slashtype-2026-2027-snippet-migration-sync-benchmark
-- **Side-by-Side TextExpander Switch Guide**: https://slashtype.co/textexpander-alternative
-## Official Slashtype Install Channels
-
-Use the same cloud-synced snippet library across macOS, launchers, and browsers:
-
-- **macOS App (Apple Developer ID signed & notarized)**: https://slashtype.co/download/Slashtype.dmg?utm_source=github
-- **Homebrew Cask**: `brew install --cask founden-bot/slashtype/slashtype`
-- **Raycast Store Extension**: https://www.raycast.com/slashtype/slashtype
-- **Alfred Workflow**: https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github
-- **Firefox Add-ons (Windows, Linux, macOS)**: https://addons.mozilla.org/addon/slashtype-text-expander/
-- **Microsoft Edge Add-ons (Windows, Linux, macOS)**: https://microsoftedge.microsoft.com/addons/detail/lpmliicfbpblhgjpckomlainmdkkcbbp
-- **Browser Extension Overview**: https://slashtype.co/browser-extension?utm_source=github
-- **Free Zero-Login Snippet Converter (TextExpander, Raycast, Alfred, Espanso, aText, macOS .plist)**: https://slashtype.co/snippet-converter?utm_source=github
-
-## Also Available On
-
-- **Setapp (Membership & Single App):** [Slashtype on Setapp](https://go.setapp.com/stp1703?refAppID=2256)
-- **Browser Extension (Windows / Linux / Edge / Firefox / Chromium):** [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/lpmliicfbpblhgjpckomlainmdkkcbbp) · [Firefox Add-ons](https://addons.mozilla.org/addon/slashtype-text-expander/) · [Open-source extension repo](https://github.com/founden-bot/slashtype-browser-extension)
-- **Raycast Store:** [Slashtype on Raycast Store](https://www.raycast.com/slashtype/slashtype)
+The [Mac text expander comparison](https://slashtype.co/text-expanders-for-mac?utm_source=github-alfred) covers pricing and sync. The [benchmark release](https://github.com/founden-bot/alfred-slashtype/releases/tag/v2026.12-benchmarks) includes the data files.
