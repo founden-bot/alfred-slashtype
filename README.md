@@ -2,7 +2,7 @@
 
 [Slashtype](https://slashtype.co/?utm_source=alfred) keeps your text snippets in one cloud library and types them on every Mac you use: type `/addr` in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it in one step.
 
-**[Download Slashtype for Alfred v1.4.0](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
+**[Download Slashtype for Alfred v1.4.1](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
 
 [Check an Alfred collection before importing](https://slashtype.co/alfred-snippets?utm_source=github-alfred#check-snippets). Preview your collection prefixes, duplicate keywords and placeholders locally.
 
@@ -26,7 +26,7 @@ Pair this Alfred workflow with the **Slashtype native Swift macOS desktop app** 
 
 - **Direct notarized DMG:** [Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-alfred)
 - **Homebrew Cask:** `brew install --cask founden-bot/slashtype/slashtype`
-- **Setapp (Membership & Single App):** [slashtype.co/setapp](https://slashtype.co/setapp)
+- **Setapp standalone app (up to 3 Macs):** [slashtype.co/setapp](https://slashtype.co/setapp?utm_source=github-alfred-slashtype&utm_medium=readme&utm_campaign=mac-editions)
 - **Pricing:** Free forever for 20 snippets on 1 Mac, **$39 once for life** (unlimited snippets across 5 Macs, no subscription), or **$240/year flat** for up to 25 team Macs.
 - **Switcher Guides:** [Alfred Snippets Sync](https://slashtype.co/alfred-snippets) | [Alfred vs Raycast Snippets](https://slashtype.co/alfred-vs-raycast-snippets) | [TextExpander Alternative](https://slashtype.co/textexpander-alternative) | [DE](https://slashtype.co/de/textexpander-alternative-mac) | [FR](https://slashtype.co/fr/alternative-textexpander-mac) | [ES](https://slashtype.co/es/alternativa-textexpander-mac) | [NL](https://slashtype.co/nl/textexpander-alternatief-mac) | [JA](https://slashtype.co/ja/textexpander-mac)
 

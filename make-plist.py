@@ -66,7 +66,7 @@ Open **slash** after connecting and choose **Import your Alfred snippets** or **
 - **slashimport** brings every snippet collection in your Alfred preferences into your library, with each collection's keyword prefix and suffix. A keyword your library already has is left as it is, and nothing in Alfred changes.
 - **slashnew** adds a snippet: type its keyword, a space and its text (slashnew /addr 1 Example Street). Or select text anywhere and use the **Save as Slashtype Snippet** Universal Action, which asks for its keyword.
 
-If an add or import fills the free library (20 snippets on 1 Mac) and leaves snippets out, Alfred offers **Get Personal** ($39 once for life on up to 5 Macs, $24/yr, or $240/yr flat for up to 25 team Macs; also included on Setapp at https://slashtype.co/setapp). After upgrading, run **slashimport** again to bring in the rest. Keywords that already came across are skipped.
+If an add or import fills the free library (20 snippets on 1 Mac) and leaves snippets out, Alfred offers **Get Personal** ($39 once for life on up to 5 Macs, $24/yr, or $240/yr flat for up to 25 team Macs). Setapp sells a separate Mac edition for up to 3 Macs. For details and setup, see https://slashtype.co/setapp. After upgrading, run **slashimport** again to bring in the rest. Keywords that already came across are skipped.
 
 To type your snippets automatically in every app on every Mac, download the Apple-notarized native Mac app (https://slashtype.co/download/Slashtype.dmg?utm_source=alfred), install via Homebrew (`brew install --cask founden-bot/slashtype/slashtype`), or run this once in Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
 
