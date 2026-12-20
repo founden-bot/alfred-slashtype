@@ -3,11 +3,14 @@
 Run by build.sh. Objects: the `slash` script filter (search.js) pasting the chosen snippet (Copy to Clipboard with
 auto-paste, marked transient so it stays out of clipboard history, with Alfred's dynamic placeholders left as the
 plain text they are), the same with Command held copying without pasting, and the `slashimport` keyword running
-import.js and posting its summary as a notification, and adding one snippet (add.js) from the `slashnew` keyword
+import.js and reports the result, and adding one snippet (add.js) from the `slashnew` keyword
 ("slashnew /addr text") or from the "Save as Slashtype Snippet" Universal Action on selected text (which asks for
 its keyword in a dialog). With no key yet, `slash` offers one item, Connect Slashtype, whose slashtype_action
 variable sends it through the conditional to connect.js (pairing in the browser, the key saved where key.sh reads it)
-and a notification instead of to paste. The keywords and the / option are the workflow's user configuration
+and a notification instead of to paste. An empty library offers the same import and add actions from the filter.
+After either action, report.js shows the plan when the user asks to see it at the limit, or forwards the result to
+the notification. The independent slashmerge keyword opens the local comparison page without an account.
+The keywords and the / option are the workflow's user configuration
 (Alfred 5), with an optional pasted key, so nothing personal is ever part of the workflow file.
 """
 import plistlib
@@ -23,18 +26,26 @@ SEARCH, PASTE, COPY, IMPORT_KW, IMPORT_RUN, NOTIFY = (
     "6B0D1A00-5EA2-4C11-9A01-000000000005",
     "6B0D1A00-5EA2-4C11-9A01-000000000006",
 )
-ADD_KW, ADD_UA, ADD_MODE, ADD_RUN, ADD_NOTIFY = (
+ADD_KW, ADD_UA, ADD_MODE, ADD_RUN = (
     "6B0D1A00-5EA2-4C11-9A01-000000000007",
     "6B0D1A00-5EA2-4C11-9A01-000000000008",
     "6B0D1A00-5EA2-4C11-9A01-000000000009",
     "6B0D1A00-5EA2-4C11-9A01-00000000000A",
-    "6B0D1A00-5EA2-4C11-9A01-00000000000B",
 )
 CHOOSE, CHOOSE_CONNECT, CONNECT_RUN, CONNECT_NOTIFY = (
     "6B0D1A00-5EA2-4C11-9A01-00000000000C",
     "6B0D1A00-5EA2-4C11-9A01-00000000000D",
     "6B0D1A00-5EA2-4C11-9A01-00000000000E",
     "6B0D1A00-5EA2-4C11-9A01-00000000000F",
+)
+CHOOSE_IMPORT, CHOOSE_ADD, REPORT = (
+    "6B0D1A00-5EA2-4C11-9A01-000000000010",
+    "6B0D1A00-5EA2-4C11-9A01-000000000011",
+    "6B0D1A00-5EA2-4C11-9A01-000000000012",
+)
+MERGE_KW, MERGE_RUN = (
+    "6B0D1A00-5EA2-4C11-9A01-000000000013",
+    "6B0D1A00-5EA2-4C11-9A01-000000000014",
 )
 CMD = 1048576
 
@@ -48,11 +59,16 @@ A key made on your library's Raycast & Alfred page (https://slashtype.co/app/key
 
 ## Use
 
+Open **slash** after connecting and choose **Import your Alfred snippets** or **Add your first snippet**. Try a reply you use often, such as /followup I'll send the agenda tomorrow. Then search for its keyword in **slash** and press Return to paste it into the app you were using.
+
 - **slash** searches your snippets by keyword, name or text. Return pastes the snippet; Command-Return copies it.
+- **slashmerge** opens the free comparison in your browser. Choose two exports there, pick which versions to keep and download a merged file. This works before connecting. Alfred sends no filenames or snippets.
 - **slashimport** brings every snippet collection in your Alfred preferences into your library, with each collection's keyword prefix and suffix. A keyword your library already has is left as it is, and nothing in Alfred changes.
 - **slashnew** adds a snippet: type its keyword, a space and its text (slashnew /addr 1 Example Street). Or select text anywhere and use the **Save as Slashtype Snippet** Universal Action, which asks for its keyword.
 
-To type your snippets in every app on every Mac, install Slashtype on each Mac once, from Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
+If an add or import fills the free library (20 snippets on 1 Mac) and leaves snippets out, Alfred offers **Get Personal** ($39 once for life on up to 5 Macs, $24/yr, or $240/yr flat for up to 25 team Macs; also included on Setapp at https://slashtype.co/setapp). After upgrading, run **slashimport** again to bring in the rest. Keywords that already came across are skipped.
+
+To type your snippets automatically in every app on every Mac, download the Apple-notarized native Mac app (https://slashtype.co/download/Slashtype.dmg?utm_source=alfred), install via Homebrew (`brew install --cask founden-bot/slashtype/slashtype`), or run this once in Terminal, then allow it under System Settings > Privacy & Security > Accessibility:
 
     curl -fsSL https://slashtype.co/install/alfred | sh
 
@@ -70,6 +86,13 @@ def obj(uid, kind, version, config):
 
 def link(dest, modifiers=0, subtext=""):
     return {"destinationuid": dest, "modifiers": modifiers, "modifiersubtext": subtext, "vitoclose": False}
+
+
+def search_action(value, label, uid):
+    return {
+        "inputstring": "{var:slashtype_action}", "matchcasesensitive": False, "matchmode": 0,
+        "matchstring": value, "outputlabel": label, "uid": uid,
+    }
 
 
 clipboard = lambda autopaste: {
@@ -91,14 +114,21 @@ plist = {
     "readme": README,
     "connections": {
         SEARCH: [link(CHOOSE), link(COPY, CMD, "Copy to the clipboard without pasting")],
-        CHOOSE: [dict(link(CONNECT_RUN), sourceoutputuid=CHOOSE_CONNECT), link(PASTE)],
+        CHOOSE: [
+            dict(link(CONNECT_RUN), sourceoutputuid=CHOOSE_CONNECT),
+            dict(link(IMPORT_RUN), sourceoutputuid=CHOOSE_IMPORT),
+            dict(link(ADD_RUN), sourceoutputuid=CHOOSE_ADD),
+            link(PASTE),
+        ],
         CONNECT_RUN: [link(CONNECT_NOTIFY)],
+        MERGE_KW: [link(MERGE_RUN)],
         IMPORT_KW: [link(IMPORT_RUN)],
-        IMPORT_RUN: [link(NOTIFY)],
+        IMPORT_RUN: [link(REPORT)],
         ADD_KW: [link(ADD_RUN)],
         ADD_UA: [link(ADD_MODE)],
         ADD_MODE: [link(ADD_RUN)],
-        ADD_RUN: [link(ADD_NOTIFY)],
+        ADD_RUN: [link(REPORT)],
+        REPORT: [link(NOTIFY)],
     },
     "objects": [
         obj(SEARCH, "alfred.workflow.input.scriptfilter", 3, {
@@ -123,14 +153,11 @@ plist = {
             "withspace": True,
         }),
         obj(CHOOSE, "alfred.workflow.utility.conditional", 1, {
-            "conditions": [{
-                "inputstring": "{var:slashtype_action}",
-                "matchcasesensitive": False,
-                "matchmode": 0,
-                "matchstring": "connect",
-                "outputlabel": "Connect",
-                "uid": CHOOSE_CONNECT,
-            }],
+            "conditions": [
+                search_action("connect", "Connect", CHOOSE_CONNECT),
+                search_action("import", "Import", CHOOSE_IMPORT),
+                search_action("add", "Add", CHOOSE_ADD),
+            ],
             "elselabel": "Paste",
             "hideelse": False,
         }),
@@ -157,6 +184,21 @@ plist = {
             "subtext": "Bring every Alfred snippet collection into your Slashtype library",
             "text": "Import Alfred snippets into Slashtype",
             "withspace": False,
+        }),
+        obj(MERGE_KW, "alfred.workflow.input.keyword", 1, {
+            "argumenttype": 2,
+            "keyword": "{var:merge_keyword}",
+            "subtext": "Choose two exports in your browser, resolve conflicts and save a merged collection",
+            "text": "Merge snippets from two Macs",
+            "withspace": False,
+        }),
+        obj(MERGE_RUN, "alfred.workflow.action.script", 2, {
+            "concurrently": False,
+            "escaping": 102,
+            "script": "/usr/bin/open 'https://slashtype.co/merge-snippets?utm_source=alfred&utm_medium=workflow&utm_campaign=two-macs'",
+            "scriptargtype": 1,
+            "scriptfile": "",
+            "type": 0,
         }),
         obj(IMPORT_RUN, "alfred.workflow.action.script", 2, {
             "concurrently": False,
@@ -200,12 +242,13 @@ plist = {
             "scriptfile": "add.js",
             "type": 8,
         }),
-        obj(ADD_NOTIFY, "alfred.workflow.output.notification", 1, {
-            "lastpathcomponent": False,
-            "onlyshowifquerypopulated": True,
-            "removeextension": False,
-            "text": "{query}",
-            "title": "Slashtype",
+        obj(REPORT, "alfred.workflow.action.script", 2, {
+            "concurrently": False,
+            "escaping": 102,
+            "script": "",
+            "scriptargtype": 1,
+            "scriptfile": "report.js",
+            "type": 8,
         }),
     ],
     "uidata": {
@@ -217,12 +260,14 @@ plist = {
         COPY: {"xpos": 300, "ypos": 160},
         IMPORT_KW: {"xpos": 30, "ypos": 270},
         IMPORT_RUN: {"xpos": 300, "ypos": 270},
-        NOTIFY: {"xpos": 520, "ypos": 270},
+        REPORT: {"xpos": 520, "ypos": 340},
+        NOTIFY: {"xpos": 720, "ypos": 340},
         ADD_KW: {"xpos": 30, "ypos": 410},
         ADD_UA: {"xpos": 30, "ypos": 530},
         ADD_MODE: {"xpos": 210, "ypos": 560},
         ADD_RUN: {"xpos": 300, "ypos": 420},
-        ADD_NOTIFY: {"xpos": 520, "ypos": 420},
+        MERGE_KW: {"xpos": 30, "ypos": 690},
+        MERGE_RUN: {"xpos": 300, "ypos": 690},
     },
     "userconfigurationconfig": [
         {
@@ -252,6 +297,13 @@ plist = {
             "label": "Add keyword",
             "type": "textfield",
             "variable": "add_keyword",
+        },
+        {
+            "config": {"default": "slashmerge", "placeholder": "slashmerge", "required": True, "trim": True},
+            "description": "Opens the free snippet comparison in your browser before or after connecting.",
+            "label": "Merge keyword",
+            "type": "textfield",
+            "variable": "merge_keyword",
         },
         {
             "config": {"default": False, "required": False, "text": "Put / in front of keywords that start with a letter or number"},

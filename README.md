@@ -2,9 +2,15 @@
 
 [Slashtype](https://slashtype.co/?utm_source=alfred) keeps your text snippets in one cloud library and types them on every Mac you use: type `/addr` in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it in one step.
 
-**[Download Slashtype for Alfred v1.3.2](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
+**[Download Slashtype for Alfred v1.4.0](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
 
 [Check an Alfred collection before importing](https://slashtype.co/alfred-snippets?utm_source=github-alfred#check-snippets). Preview your collection prefixes, duplicate keywords and placeholders locally.
+
+## Merge snippets from two Macs
+
+Type `slashmerge` in Alfred or [compare two exports in your browser](https://slashtype.co/merge-snippets?utm_source=github-alfred&utm_medium=readme&utm_campaign=two-macs). This works before you connect. Choose an Alfred collection from each Mac, or mix one with a Raycast export. If two replies use the same shortcut, you can choose one or give the second a new keyword. Save an Alfred collection or JSON for free. To sync later edits, review the merged snippets in Slashtype and connect both Macs.
+
+Alfred only opens the page. The comparison runs in your browser. You choose which snippets to upload if you import them into Slashtype.
 
 ## Setup
 
@@ -70,7 +76,7 @@ You can also install the native macOS menu-bar app via Homebrew: `brew tap found
 
 ## Workflow Configuration
 
-All three keywords can be changed in the Workflow's Configuration. **Keywords** puts a `/` in front of every keyword that starts with a letter or number as it comes across (`addr` becomes `/addr`): Slashtype types a snippet as soon as its keyword is complete, so a plain `addr` would also expand at the start of "address".
+All four keywords can be changed in the Workflow's Configuration. **Keywords** puts a `/` in front of every keyword that starts with a letter or number as it comes across (`addr` becomes `/addr`): Slashtype types a snippet as soon as its keyword is complete, so a plain `addr` would also expand at the start of "address".
 
 ## Privacy
 
