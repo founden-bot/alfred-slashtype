@@ -16,7 +16,7 @@ Alfred only opens the page. The comparison runs in your browser. You choose whic
 
 1. Open the downloaded workflow and add it to Alfred. You can [create a free library](https://slashtype.co/app?setup=alfred) now or when you connect.
 2. In Alfred, type `slash` and press Return on **Connect Slashtype**.
-3. Sign in if asked. Check the code in the Alfred notification against the one in your browser, then choose **Connect Alfred**. The workflow saves its key automatically.
+3. Sign in if asked. Type the code Alfred shows into your browser, then choose **Connect Alfred**. The workflow saves its key automatically.
 
 A key made on your library's [Raycast & Alfred page](https://slashtype.co/app/keys?app=alfred&utm_source=alfred) can also be pasted as **Slashtype key** in the Workflow's Configuration.
 

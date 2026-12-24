@@ -1,7 +1,7 @@
 #!/usr/bin/osascript -l JavaScript
 // Slashtype for Alfred: connects this workflow to a Slashtype library in one step, run when `slash` has no key yet.
 // It starts a pairing (POST https://slashtype.co/api/apps/pair), opens the browser at the page it names, where the
-// person creates a free library or signs in and connects Alfred (the page shows the same code as the notification
+// person creates a free library or signs in and connects Alfred (typing the code from the notification
 // here), then asks with the pairing's secret (POST /api/apps/pair/poll) until the key is ready, and saves it where
 // key.sh reads it. Neither the secret nor the key is ever shown, logged or put on a command line: both reach curl
 // from a file only you can read, and the key is written by this script itself.
@@ -37,7 +37,11 @@ function run() {
   const secretPath = `${keyPath}.pairing`;
   if (!writePrivate(secretPath, `secret=${started.secret}`)) return "This workflow could not save its connection. Type slash again.";
   sh(`/usr/bin/open ${quote(started.url)}`);
-  try { app.displayNotification(`Your browser shows ${started.code}. Connect there.`, { withTitle: "Connecting Slashtype" }); } catch (error) { /* notifications are off */ }
+  // The code stands in a small window of its own (a notification is gone in seconds) until the person connected.
+  let shown = "";
+  try {
+    shown = sh(`/usr/bin/osascript -e 'display dialog "Type this code in your browser, then connect there:" & return & return & "${started.code}" with title "Connecting Slashtype" buttons {"Close"} default button 1 giving up after 1200' >/dev/null 2>&1 & echo $!`).trim();
+  } catch (error) { /* the page says where else to get a key */ }
 
   try {
     const deadline = Date.now() + 20 * 60 * 1000;
@@ -58,6 +62,7 @@ function run() {
     }
     return "The code ran out before Alfred was connected. Type slash to start again.";
   } finally {
+    if (/^[0-9]+$/.test(shown)) try { sh(`/bin/kill ${shown} 2>/dev/null`); } catch (error) { /* it was closed already */ }
     $.NSFileManager.defaultManager.removeItemAtPathError($(secretPath), null);
   }
 }

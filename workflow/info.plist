@@ -892,7 +892,7 @@ The key can read your snippets and add new ones. It cannot change or delete a sn
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>1.4.1</string>
+	<string>1.4.2</string>
 	<key>webaddress</key>
 	<string>https://slashtype.co/?utm_source=alfred</string>
 </dict>
