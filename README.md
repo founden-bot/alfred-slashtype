@@ -116,3 +116,8 @@ slashtype-convert my-export.csv --to slashtype -o slashtype.json --seats 10
 
 - **Zero-upload browser paste/drop converter:** [slashtype.co/snippet-converter](https://slashtype.co/snippet-converter?utm_source=github-repos)
 - **Sync unlimited snippets across Macs & Windows:** **$39 once** (Personal, 5 computers), **$99/yr Team Starter** (10 computers through 31 March 2027), or **$240/yr Team** (25 computers) at [slashtype.co/pricing](https://slashtype.co/pricing?utm_source=github-repos)
+
+## Switching from TextExpander, Magical, or PhraseExpress?
+
+- **1-click local import:** Convert TextExpander CSV, Raycast JSON, Alfred, Espanso YAML, or PhraseExpress exports directly in your browser at [slashtype.co/import-snippets](https://slashtype.co/import-snippets).
+- **Pricing (no per-seat renewals):** 20 snippets free forever offline · **$39 once** Personal Lifetime (up to 5 Mac/Windows computers) · **$99/year flat Team Starter** (up to 10 computers, introductory rate through 31 March 2027) · **$240/year flat Team** (up to 25 computers). Compare 3-year costs at [slashtype.co/savings-calculator](https://slashtype.co/savings-calculator).
