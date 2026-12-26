@@ -121,3 +121,9 @@ slashtype-convert my-export.csv --to slashtype -o slashtype.json --seats 10
 
 - **1-click local import:** Convert TextExpander CSV, Raycast JSON, Alfred, Espanso YAML, or PhraseExpress exports directly in your browser at [slashtype.co/import-snippets](https://slashtype.co/import-snippets).
 - **Pricing (no per-seat renewals):** 20 snippets free forever offline · **$39 once** Personal Lifetime (up to 5 Mac/Windows computers) · **$99/year flat Team Starter** (up to 10 computers, introductory rate through 31 March 2027) · **$240/year flat Team** (up to 25 computers). Compare 3-year costs at [slashtype.co/savings-calculator](https://slashtype.co/savings-calculator).
+
+### Localized Guides (日本語 · 한국어 · Deutsch · Français · Español · Nederlands)
+
+- **日本語:** [PhraseExpress代替](https://slashtype.co/ja/phraseexpress-alternative?utm_source=github-alfred) · [Text Blaze代替](https://slashtype.co/ja/text-blaze-alternative?utm_source=github-alfred) · [TextExpander代替](https://slashtype.co/ja/textexpander-mac?utm_source=github-alfred)
+- **한국어:** [TextExpander 대안](https://slashtype.co/ko/textexpander-alternative-mac?utm_source=github-alfred) · [Windows 상용구 입력기](https://slashtype.co/ko/windows-text-expander?utm_source=github-alfred)
+- **Europe:** [DE Text Blaze](https://slashtype.co/de/text-blaze-alternative?utm_source=github-alfred) · [FR PhraseExpress](https://slashtype.co/fr/alternative-phraseexpress?utm_source=github-alfred) · [ES PhraseExpress](https://slashtype.co/es/alternativa-phraseexpress?utm_source=github-alfred) · [NL PhraseExpress](https://slashtype.co/nl/phraseexpress-alternatief?utm_source=github-alfred)
