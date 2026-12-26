@@ -102,3 +102,17 @@ One Slashtype library ($0 free for 20 snippets, **$39 once for life** on up to 5
 ## Slashtype Across Every Editor, Browser & Desktop
 
 One Slashtype library ($39 once for up to 5 computers, or $240/year flat for 25-computer teams) syncs across [macOS](https://slashtype.co), [Windows](https://slashtype.co/windows), [Edge & Firefox](https://slashtype.co/browser-extension), [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=slashtype.slashtype), [JetBrains IDEs](https://slashtype.co/jetbrains), [Sublime Text](https://slashtype.co/sublime), [Neovim](https://slashtype.co/neovim), [Emacs](https://slashtype.co/emacs), [Slack](https://slashtype.co/slack), [Zendesk](https://slashtype.co/zendesk), and [Intercom](https://slashtype.co/intercom).
+
+
+## Terminal CLI Converter & Vertical Snippet Packs (`slashtype-convert`)
+
+Convert TextExpander CSV, Raycast JSON, Espanso YAML, Alfred `.alfredsnippets`, and macOS `.plist` files 100% locally (zero uploads) or export 8 ready-to-use vertical packs (127 shortcuts for support macros, zero-PHI clinical SOAP notes, recruiting, Git/CLI, SQL, DevOps, AI prompts, and sales):
+
+```bash
+brew install founden-bot/slashtype/slashtype-convert
+slashtype-convert --list-packs
+slashtype-convert my-export.csv --to slashtype -o slashtype.json --seats 10
+```
+
+- **Zero-upload browser paste/drop converter:** [slashtype.co/snippet-converter](https://slashtype.co/snippet-converter?utm_source=github-repos)
+- **Sync unlimited snippets across Macs & Windows:** **$39 once** (Personal, 5 computers), **$99/yr Team Starter** (10 computers through 31 March 2027), or **$240/yr Team** (25 computers) at [slashtype.co/pricing](https://slashtype.co/pricing?utm_source=github-repos)
