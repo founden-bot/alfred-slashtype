@@ -2,7 +2,7 @@
 
 [Slashtype](https://slashtype.co/?utm_source=alfred) keeps your text snippets in one cloud library and types them on every Mac you use: type `/addr` in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it in one step.
 
-**[Download Slashtype for Alfred v1.4.1](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
+**[Download Slashtype for Alfred v1.4.2](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
 
 [Check an Alfred collection before importing](https://slashtype.co/alfred-snippets?utm_source=github-alfred#check-snippets). Preview your collection prefixes, duplicate keywords and placeholders locally.
 
@@ -70,7 +70,7 @@ Thanks for flagging this. I’ll look into [issue] and update you by [time and t
 
 [How to bring Alfred snippets to every Mac](https://slashtype.co/alfred-snippets?utm_source=alfred&utm_medium=integration&utm_campaign=support_replies)
 
-**For support, recruiting, and sales teams on Mac:** Share one cloud snippet library across up to 25 team Macs for a flat $29/mo ($240/yr) instead of per-seat pricing: [Slashtype Team](https://slashtype.co/teams?utm_source=alfred).
+**For support, recruiting, and sales teams on Mac:** Share one cloud snippet library across up to 10 computers for **$99/yr flat (Q1 Team Starter)** or up to 25 computers for **$240/yr flat** ($29/mo) instead of per-seat pricing: [Slashtype Team](https://slashtype.co/teams?utm_source=alfred).
 
 You can also install the native macOS menu-bar app via Homebrew: `brew tap founden-bot/slashtype && brew install --cask slashtype`.
 
