@@ -1,5 +1,7 @@
 # Slashtype for Alfred
 
+> **Try live in your browser (zero install):** test `/keyword` expansion with Tab-filled `[blanks]` in the [Slashtype Playground](https://slashtype.co/playground?utm_source=github-alfred&utm_medium=readme&utm_campaign=browser-tryout), or drop your TextExpander / Raycast / Alfred / Espanso file into the [local browser importer](https://slashtype.co/import-snippets?utm_source=github-alfred&utm_medium=readme&utm_campaign=browser-tryout).
+
 [Slashtype](https://slashtype.co/?utm_source=alfred) keeps your text snippets in one cloud library and types them on every Mac you use: type `/addr` in any app and it becomes your address. This workflow brings that library into Alfred, and brings your Alfred snippets into it in one step.
 
 **[Download Slashtype for Alfred v1.4.2](https://slashtype.co/download/Slashtype.alfredworkflow?utm_source=github-alfred)** (Alfred 5 with the Powerpack). Open the downloaded file to install it.
