@@ -135,3 +135,12 @@ slashtype-convert my-export.csv --to slashtype -o slashtype.json --seats 10
 - **Solo Pro Lifetime (New Year offer through Jan 31, 2027):** [**$19 once with code `NEWYEAR27`**](https://slashtype.co/deal/newyear?utm_source=github-alfred&utm_medium=repo&utm_campaign=direct-workflow-pull-jan27) (regularly $39) — unlimited snippets across up to 5 Mac or Windows computers plus browser, Gmail, Outlook, iPhone, and Android companions.
 - **Team Starter (flat rate through Mar 31, 2027):** [**$99/year flat**](https://slashtype.co/teams?utm_source=github-alfred&utm_medium=repo&utm_campaign=direct-workflow-pull-jan27) for up to 10 computers & 10 people (shared team library + private snippets per teammate, zero per-seat fees).
 - **Slashtype Clipboard for Mac:** [**$4.99 once**](https://slashtype.co/clipboard-manager-for-mac?utm_source=github-alfred&utm_medium=repo&utm_campaign=direct-workflow-pull-jan27) (7-day free trial) — pure native Swift clipboard history & saved texts with zero network permission and automatic password-manager exclusion.
+
+## 8 Ready-to-Import Role Desk Bundles (210 CC BY 4.0 Shortcuts)
+
+Start with a complete role library instead of typing snippets from scratch:
+- [Complete Developer & Engineering Desk (26)](https://slashtype.co/snippet-packs/complete-developer-desk?utm_source=github&utm_medium=readme) — `/devpr`, `/devlgtm`, `/devrepro`, `/devinc`, `/devsql`, `/devk8s`, `/devadr`, `/devoncl`
+- [Complete Support Desk (28)](https://slashtype.co/snippet-packs/complete-support-desk?utm_source=github&utm_medium=readme) — `/received`, `/details`, `/vipack`, `/bugfix`, `/outageok`, `/csat`
+- [Complete Sales & Recruiting Desk (26)](https://slashtype.co/snippet-packs/complete-sales-recruiting?utm_source=github&utm_medium=readme) — `/sintro`, `/swarm`, `/sbump`, `/sdisco`, `/srecap`, `/smap`
+- [Complete Accounting, Tax & Bookkeeping Desk (28)](https://slashtype.co/snippet-packs/complete-accounting-tax-desk?utm_source=github&utm_medium=readme) — `/taxeng`, `/taxorg`, `/taxw2`, `/tax1099`, `/taxk1`
+- Plus [Clinical Practice (26)](https://slashtype.co/snippet-packs/complete-clinical-practice?utm_source=github&utm_medium=readme), [Legal Ops (25)](https://slashtype.co/snippet-packs/complete-legal-ops?utm_source=github&utm_medium=readme), [Exec & Ops (25)](https://slashtype.co/snippet-packs/complete-exec-ops?utm_source=github&utm_medium=readme), and [Real Estate (26)](https://slashtype.co/snippet-packs/complete-real-estate-desk?utm_source=github&utm_medium=readme).
